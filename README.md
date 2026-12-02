@@ -1,6 +1,6 @@
 # Unity Event Auditor
 
-Unity Editor scanning, diagnostics, cleanup, and reporting package for Unity 6 (`6000.0+`). It locates serialized `UnityEvent` and `UnityEvent<T>` fields across loaded scenes, Prefab Stages, project prefabs, and `ScriptableObject` assets, flags broken or unused persistent listeners, removes invalid bindings with Undo support, and exports CSV or JSON reports.
+Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates serialized `UnityEvent` and `UnityEvent<T>` fields across loaded scenes, Prefab Stages, project prefabs, and `ScriptableObject` assets, flags broken or unused persistent listeners, removes invalid bindings with Undo support, and exports CSV or JSON reports.
 
 ## Features
 
