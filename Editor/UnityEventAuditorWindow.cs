@@ -44,7 +44,7 @@ namespace Haru.EventAudit.Editor
         /// <summary>
         /// Opens or focuses the Unity Event Auditor Editor window.
         /// </summary>
-        [MenuItem("Tools/Haru/Analysis/EventAudit/Unity Event Auditor", false, 164)]
+        [MenuItem("Tools/EventAudit/Unity Event Auditor", false, 164)]
         public static void ShowWindow()
         {
             var window = GetWindow<UnityEventAuditorWindow>("Unity Event Auditor");

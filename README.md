@@ -7,7 +7,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 - **Deep serialized discovery (`UnityEventScanner`):** Walks `SerializedObject` properties via `SerializedProperty` to find top-level `UnityEvent` / `UnityEvent<T>` fields as well as nested events inside `[Serializable]` structs, classes, arrays, and lists.
 - **Reflection-backed listener validation (`ListenerIssue`):** Flags missing target object references (`MissingTarget`), unset method names (`MissingMethodName`), and renamed, deleted, or signature-incompatible callbacks (`MethodNotFound`) across `Void`, `Int`, `Float`, `String`, `Bool`, `Object`, and `EventDefined` persistent listener modes.
 - **Multi-scope auditing (`AuditScanScope`):** Scans loaded scenes (or the active `PrefabStage` when editing a prefab in isolation) and optionally includes project `Prefab` (`t:Prefab`) and `ScriptableObject` (`t:ScriptableObject`) assets under a configurable search folder.
-- **Interactive Editor window (`UnityEventAuditorWindow`):** Split-pane object browser and inspector (`Tools > Haru > Analysis > EventAudit > Haru.EventAudit`) with live summary counts, search across object names, field names, and property paths, status filters (`All`, `Valid`, `Broken`, `Empty`), multi-object selection (`Ctrl`/`Cmd` and `Shift`), and inline editable `SerializedProperty` drawers.
+- **Interactive Editor window (`UnityEventAuditorWindow`):** Split-pane object browser and inspector (`Tools > EventAudit > Haru.EventAudit`) with live summary counts, search across object names, field names, and property paths, status filters (`All`, `Valid`, `Broken`, `Empty`), multi-object selection (`Ctrl`/`Cmd` and `Shift`), and inline editable `SerializedProperty` drawers.
 - **Undo-safe broken listener cleanup (`EditorUtils`):** Removes invalid persistent calls on a single event (`RemoveBrokenListeners`) or across an entire scan in one collapsed Undo group (`RemoveAllBrokenListeners`) while keeping valid listeners intact.
 - **CSV and JSON report export (`UnityEventAuditExporter`):** Serializes scan entries and `AuditSummary` totals into RFC 4180 CSV or `JsonUtility`-formatted JSON for QA reviews and batch-mode CI checks.
 
@@ -43,7 +43,7 @@ Add the package path to `Packages/manifest.json`:
 
 ## Quick start
 
-1. Open **Tools > Haru > Analysis > EventAudit > Haru.EventAudit**.
+1. Open **Tools > EventAudit > Haru.EventAudit**.
 2. The window immediately scans loaded scenes (or the open Prefab Stage) and displays aggregate counts in the summary bar (`Events`, `Listeners`, `Broken`, `Empty/Unused`).
 3. *(Optional)* Toggle **Prefabs** and/or **ScriptableObjects** in the toolbar to expand the scan across project assets under `Assets/`.
 4. Use the **Search** box to match object names, field names, or nested property paths, and narrow results with the **Filter** dropdown (`All`, `Valid`, `Broken`, or `Empty`).
