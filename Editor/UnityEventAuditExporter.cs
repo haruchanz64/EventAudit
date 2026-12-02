@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace UnityEventAuditor.Editor
+namespace Haru.EventAudit.Editor
 {
     /// <summary>
     /// Serializes UnityEvent audit scan results into CSV or JSON reports for QA and CI pipelines.

@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace UnityEventAuditor.Editor
+namespace Haru.EventAudit.Editor
 {
     /// <summary>
     /// Utility methods for removing broken persistent listeners from scanned <see cref="UnityEventBase"/> entries with Undo support.
@@ -62,7 +62,7 @@ namespace UnityEventAuditor.Editor
                 serializedObject.ApplyModifiedProperties();
                 EditorUtility.SetDirty(entry.OwnerObject);
                 entry.Listeners.RemoveAll(l => l.IsBroken);
-                Debug.Log($"[UnityEventAuditor] Removed {removedCount} broken listener(s) from: {entry.OwnerName}.{path}");
+                Debug.Log($"[Haru.EventAudit] Removed {removedCount} broken listener(s) from: {entry.OwnerName}.{path}");
             }
 
             return removedCount;

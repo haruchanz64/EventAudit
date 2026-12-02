@@ -1,10 +1,10 @@
 {
-    "name": "UnityEventAuditor.Editor.Tests",
-    "rootNamespace": "UnityEventAuditor.Tests",
+    "name": "Haru.EventAudit.Editor.Tests",
+    "rootNamespace": "Haru.EventAudit.Tests",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "UnityEventAuditor.Editor"
+        "Haru.EventAudit.Editor"
     ],
     "includePlatforms": [
         "Editor"

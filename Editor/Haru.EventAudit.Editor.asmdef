@@ -1,6 +1,6 @@
 {
-    "name": "UnityEventAuditor.Editor",
-    "rootNamespace": "UnityEventAuditor.Editor",
+    "name": "Haru.EventAudit.Editor",
+    "rootNamespace": "Haru.EventAudit.Editor",
     "references": [],
     "includePlatforms": [
         "Editor"

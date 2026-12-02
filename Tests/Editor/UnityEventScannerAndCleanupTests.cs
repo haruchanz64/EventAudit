@@ -4,10 +4,10 @@ using UnityEditor;
 using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEventAuditor.Editor;
+using Haru.EventAudit.Editor;
 using Object = UnityEngine.Object;
 
-namespace UnityEventAuditor.Tests
+namespace Haru.EventAudit.Tests
 {
     [Serializable]
     internal struct NestedEventContainer
