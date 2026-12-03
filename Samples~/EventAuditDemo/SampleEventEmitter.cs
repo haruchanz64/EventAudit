@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Haru.EventAudit.Samples
+namespace EventAudit.Samples
 {
     /// <summary>
-    /// Example MonoBehaviour exposing multiple UnityEvents for testing Haru.EventAudit scanning,
+    /// Example MonoBehaviour exposing multiple UnityEvents for testing EventAudit scanning,
     /// filtering, and broken-listener cleanup in scenes or prefabs.
     /// </summary>
     public sealed class SampleEventEmitter : MonoBehaviour

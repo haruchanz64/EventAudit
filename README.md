@@ -1,4 +1,4 @@
-# Haru.EventAudit
+# EventAudit
 
 Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates serialized `UnityEvent` and `UnityEvent<T>` fields across loaded scenes, Prefab Stages, project prefabs, and `ScriptableObject` assets, flags broken or unused persistent listeners, removes invalid bindings with Undo support, and exports CSV or JSON reports.
 
@@ -7,7 +7,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 - **Deep serialized discovery (`UnityEventScanner`):** Walks `SerializedObject` properties via `SerializedProperty` to find top-level `UnityEvent` / `UnityEvent<T>` fields as well as nested events inside `[Serializable]` structs, classes, arrays, and lists.
 - **Reflection-backed listener validation (`ListenerIssue`):** Flags missing target object references (`MissingTarget`), unset method names (`MissingMethodName`), and renamed, deleted, or signature-incompatible callbacks (`MethodNotFound`) across `Void`, `Int`, `Float`, `String`, `Bool`, `Object`, and `EventDefined` persistent listener modes.
 - **Multi-scope auditing (`AuditScanScope`):** Scans loaded scenes (or the active `PrefabStage` when editing a prefab in isolation) and optionally includes project `Prefab` (`t:Prefab`) and `ScriptableObject` (`t:ScriptableObject`) assets under a configurable search folder.
-- **Interactive Editor window (`UnityEventAuditorWindow`):** Split-pane object browser and inspector (`Tools > EventAudit > Haru.EventAudit`) with live summary counts, search across object names, field names, and property paths, status filters (`All`, `Valid`, `Broken`, `Empty`), multi-object selection (`Ctrl`/`Cmd` and `Shift`), and inline editable `SerializedProperty` drawers.
+- **Interactive Editor window (`UnityEventAuditorWindow`):** Split-pane object browser and inspector (`Tools > EventAudit > EventAudit`) with live summary counts, search across object names, field names, and property paths, status filters (`All`, `Valid`, `Broken`, `Empty`), multi-object selection (`Ctrl`/`Cmd` and `Shift`), and inline editable `SerializedProperty` drawers.
 - **Undo-safe broken listener cleanup (`EditorUtils`):** Removes invalid persistent calls on a single event (`RemoveBrokenListeners`) or across an entire scan in one collapsed Undo group (`RemoveAllBrokenListeners`) while keeping valid listeners intact.
 - **CSV and JSON report export (`UnityEventAuditExporter`):** Serializes scan entries and `AuditSummary` totals into RFC 4180 CSV or `JsonUtility`-formatted JSON for QA reviews and batch-mode CI checks.
 
@@ -15,7 +15,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 
 - Unity `6000.0` or newer
 - Zero required external dependencies
-- Editor-only assembly (`Haru.EventAudit.Editor`, included in the `Editor` platform only; adds zero runtime overhead to builds)
+- Editor-only assembly (`EventAudit.Editor`, included in the `Editor` platform only; adds zero runtime overhead to builds)
 
 ## Installation
 
@@ -26,7 +26,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/Haru.EventAudit.git
+https://github.com/haruchanz64/EventAudit.git
 ```
 
 ### Local package
@@ -36,14 +36,14 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.eventaudit": "file:../Plugins/Haru.EventAudit"
+    "com.haruchanz64.eventaudit": "file:../Plugins/EventAudit"
   }
 }
 ```
 
 ## Quick start
 
-1. Open **Tools > EventAudit > Haru.EventAudit**.
+1. Open **Tools > EventAudit > EventAudit**.
 2. The window immediately scans loaded scenes (or the open Prefab Stage) and displays aggregate counts in the summary bar (`Events`, `Listeners`, `Broken`, `Empty/Unused`).
 3. *(Optional)* Toggle **Prefabs** and/or **ScriptableObjects** in the toolbar to expand the scan across project assets under `Assets/`.
 4. Use the **Search** box to match object names, field names, or nested property paths, and narrow results with the **Filter** dropdown (`All`, `Valid`, `Broken`, or `Empty`).
@@ -85,7 +85,7 @@ Use `UnityEventScanner.Scan`, `ComputeSummary`, and `UnityEventAuditExporter` fr
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using Haru.EventAudit.Editor;
+using EventAudit.Editor;
 
 public static class UnityEventAuditCiGate
 {
@@ -120,7 +120,7 @@ Target individual assets or hierarchies programmatically and remove invalid pers
 ```csharp
 using UnityEditor;
 using UnityEngine;
-using Haru.EventAudit.Editor;
+using EventAudit.Editor;
 
 public static class SelectedObjectEventCleaner
 {
@@ -147,7 +147,7 @@ Call `UnityEventScanner.ValidateListener` directly when building custom importer
 ```csharp
 using UnityEngine;
 using UnityEngine.Events;
-using Haru.EventAudit.Editor;
+using EventAudit.Editor;
 
 public static class ListenerCheckExample
 {
@@ -163,21 +163,21 @@ public static class ListenerCheckExample
 
 | Type | Namespace | Purpose | Notes |
 | :--- | :--- | :--- | :--- |
-| `UnityEventScanner` | `Haru.EventAudit.Editor` | Static scanner for scenes, Prefab Stages, prefabs, GameObjects, and `UnityEngine.Object`s, plus summary computation and listener validation | Entry points: `Scan`, `ScanAllUnityEvents`, `ScanGameObject`, `ScanObject`, `ComputeSummary`, `ValidateListener` |
-| `UnityEventScanner.EventEntry` | `Haru.EventAudit.Editor` | Discovered serialized event record containing owner metadata, `PropertyPath`, `AssetPath`, optional `EventInstance`, and `Listeners` | Exposes `IsEmpty`, `HasBrokenListeners`, and `BrokenListenerCount` |
-| `UnityEventScanner.ListenerInfo` | `Haru.EventAudit.Editor` | Per-call listener snapshot with `CallIndex`, `Target`, `MethodName`, `Mode`, and `Issue` | Exposes `IsBroken` and human-readable `BrokenReason` |
-| `AuditScanScope` | `Haru.EventAudit.Editor` | `[Flags]` enum selecting `ActiveScenes`, `ProjectPrefabs`, `ScriptableObjects`, or `All` | Passed to `UnityEventScanner.Scan` |
-| `ListenerIssue` | `Haru.EventAudit.Editor` | Validation classification: `None`, `MissingTarget`, `MissingMethodName`, `MethodNotFound` | Returned by `UnityEventScanner.ValidateListener` |
-| `AuditSummary` | `Haru.EventAudit.Editor` | Immutable `readonly struct` holding `TotalEvents`, `TotalListeners`, `BrokenListeners`, `EmptyEvents`, and `EventsWithBrokenListeners` | Returned by `UnityEventScanner.ComputeSummary` |
-| `EditorUtils` | `Haru.EventAudit.Editor` | Undo-safe serialized cleanup utilities (`RemoveBrokenListeners`, `RemoveAllBrokenListeners`) | Marks modified owners dirty via `EditorUtility.SetDirty` |
-| `UnityEventAuditExporter` | `Haru.EventAudit.Editor` | Serializes scanned entries to JSON (`ToJson`) or RFC 4180 CSV (`ToCsv`) | Uses `UnityEngine.JsonUtility` for JSON output |
-| `UnityEventAuditorWindow` | `Haru.EventAudit.Editor` | Split-pane `EditorWindow` for interactive auditing, inline editing, cleanup, and export | Opened via `UnityEventAuditorWindow.ShowWindow()` or menu item |
+| `UnityEventScanner` | `EventAudit.Editor` | Static scanner for scenes, Prefab Stages, prefabs, GameObjects, and `UnityEngine.Object`s, plus summary computation and listener validation | Entry points: `Scan`, `ScanAllUnityEvents`, `ScanGameObject`, `ScanObject`, `ComputeSummary`, `ValidateListener` |
+| `UnityEventScanner.EventEntry` | `EventAudit.Editor` | Discovered serialized event record containing owner metadata, `PropertyPath`, `AssetPath`, optional `EventInstance`, and `Listeners` | Exposes `IsEmpty`, `HasBrokenListeners`, and `BrokenListenerCount` |
+| `UnityEventScanner.ListenerInfo` | `EventAudit.Editor` | Per-call listener snapshot with `CallIndex`, `Target`, `MethodName`, `Mode`, and `Issue` | Exposes `IsBroken` and human-readable `BrokenReason` |
+| `AuditScanScope` | `EventAudit.Editor` | `[Flags]` enum selecting `ActiveScenes`, `ProjectPrefabs`, `ScriptableObjects`, or `All` | Passed to `UnityEventScanner.Scan` |
+| `ListenerIssue` | `EventAudit.Editor` | Validation classification: `None`, `MissingTarget`, `MissingMethodName`, `MethodNotFound` | Returned by `UnityEventScanner.ValidateListener` |
+| `AuditSummary` | `EventAudit.Editor` | Immutable `readonly struct` holding `TotalEvents`, `TotalListeners`, `BrokenListeners`, `EmptyEvents`, and `EventsWithBrokenListeners` | Returned by `UnityEventScanner.ComputeSummary` |
+| `EditorUtils` | `EventAudit.Editor` | Undo-safe serialized cleanup utilities (`RemoveBrokenListeners`, `RemoveAllBrokenListeners`) | Marks modified owners dirty via `EditorUtility.SetDirty` |
+| `UnityEventAuditExporter` | `EventAudit.Editor` | Serializes scanned entries to JSON (`ToJson`) or RFC 4180 CSV (`ToCsv`) | Uses `UnityEngine.JsonUtility` for JSON output |
+| `UnityEventAuditorWindow` | `EventAudit.Editor` | Split-pane `EditorWindow` for interactive auditing, inline editing, cleanup, and export | Opened via `UnityEventAuditorWindow.ShowWindow()` or menu item |
 
 ## Included samples
 
 Import **Event Audit Demo** (`Samples~/EventAuditDemo`) from the Package Manager **Samples** tab:
 
-- `SampleEventEmitter` (`Haru.EventAudit.Samples`): example `MonoBehaviour` declaring `onInteracted` (`UnityEvent`), `onDamaged` (`UnityEvent<int>`), and `onQuestUpdated` (`UnityEvent<string>`), along with a `Trigger Sample Events` Inspector context menu (`TriggerAll`) and sample callback methods (`LogInteraction`, `LogDamage`) for testing scanning, filtering, and broken-listener cleanup.
+- `SampleEventEmitter` (`EventAudit.Samples`): example `MonoBehaviour` declaring `onInteracted` (`UnityEvent`), `onDamaged` (`UnityEvent<int>`), and `onQuestUpdated` (`UnityEvent<string>`), along with a `Trigger Sample Events` Inspector context menu (`TriggerAll`) and sample callback methods (`LogInteraction`, `LogDamage`) for testing scanning, filtering, and broken-listener cleanup.
 
 ## Testing
 

@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Haru.EventAudit.Editor
+namespace EventAudit.Editor
 {
     /// <summary>
     /// Split-pane Editor window for scanning, filtering, inspecting, cleaning up, and exporting serialized <see cref="UnityEngine.Events.UnityEventBase"/> bindings.
@@ -350,7 +350,7 @@ namespace Haru.EventAudit.Editor
                 : UnityEventAuditExporter.ToCsv(_filteredEntries);
 
             File.WriteAllText(path, content);
-            Debug.Log($"[Haru.EventAudit] Exported {_filteredEntries.Count} event(s) to '{path}'.");
+            Debug.Log($"[EventAudit] Exported {_filteredEntries.Count} event(s) to '{path}'.");
         }
 
         /// <summary>

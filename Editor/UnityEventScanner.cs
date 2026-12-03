@@ -8,7 +8,7 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Haru.EventAudit.Editor
+namespace EventAudit.Editor
 {
     /// <summary>
     /// Classifies validation problems detected on a serialized persistent <see cref="UnityEventBase"/> listener.

@@ -1,7 +1,7 @@
 {
   "name": "com.haruchanz64.eventaudit",
   "version": "1.1.1",
-  "displayName": "Haru EventAudit",
+  "displayName": "EventAudit",
   "description": "Unity Editor scanner for finding, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
   "unity": "6000.0",
   "keywords": [
@@ -14,11 +14,11 @@
   "license": "MIT",
   "author": {
     "name": "haruchanz64",
-    "url": "https://github.com/haruchanz64/Haru.EventAudit"
+    "url": "https://github.com/haruchanz64/EventAudit"
   },
   "samples": [
     {
-      "displayName": "Haru EventAudit",
+      "displayName": "EventAudit",
       "description": "Unity Editor scanner for finding, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
       "path": "Samples~/EventAuditDemo"
     }
