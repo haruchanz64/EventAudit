@@ -19,13 +19,8 @@
   "samples": [
           {
             "displayName": "Sample Scene",
-            "description": "SampleScene pre-configured with valid, deliberately broken, and unused UnityEvent listeners for immediate scanning in EventAudit.",
+            "description": "SampleScene pre-configured with valid, broken, and unused UnityEvent listeners plus bundled SampleEventEmitter script.",
             "path": "Samples~/SampleScene"
-          },
-          {
-            "displayName": "Event Audit Demo Script",
-            "description": "Sample MonoBehaviour exposing UnityEvent fields for testing EventAudit scanning and cleanup.",
-            "path": "Samples~/EventAuditDemo"
           }
         ]
 }
