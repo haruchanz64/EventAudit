@@ -36,7 +36,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.eventaudit": "file:../Plugins/unity-event-auditor"
+    "com.haruchanz64.event-auditor": "file:../Plugins/unity-event-auditor"
   }
 }
 ```
