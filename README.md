@@ -1,4 +1,4 @@
-# unity-event-auditor
+# EventAudit
 
 Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates serialized `UnityEvent` and `UnityEvent<T>` fields across loaded scenes, Prefab Stages, project prefabs, and `ScriptableObject` assets, flags broken or unused persistent listeners, removes invalid bindings with Undo support, and exports CSV or JSON reports.
 
@@ -26,7 +26,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/unity-event-auditor.git
+https://github.com/haruchanz64/EventAudit.git
 ```
 
 ### Local package
@@ -36,7 +36,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.event-auditor": "file:../Plugins/unity-event-auditor"
+    "com.haruchanz64.event-audit": "file:../Plugins/EventAudit"
   }
 }
 ```
