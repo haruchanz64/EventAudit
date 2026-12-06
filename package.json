@@ -1,31 +1,31 @@
 {
-  "name":  "com.haruchanz64.event-auditor",
-  "version":  "1.1.1",
-  "displayName":  "EventAudit",
-  "description":  "Unity Editor scanner for finding, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
-  "unity":  "6000.0",
-  "keywords":  [
+  "name": "com.haruchanz64.event-auditor",
+  "version": "1.1.1",
+  "displayName": "EventAudit",
+  "description": "Unity Editor scanner for finding, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
+  "unity": "6000.0",
+  "keywords": [
           "unity",
           "unityevent",
           "editor",
           "tools",
           "inspector"
         ],
-  "license":  "MIT",
-  "author":  {
-          "name":  "haruchanz64",
-          "url":  "https://github.com/haruchanz64/unity-event-auditor"
-        },
-  "samples":  [
+  "license": "MIT",
+  "author": {
+         "name": "haruchanz64",
+         "url": "https://github.com/haruchanz64/unity-event-auditor"
+       },
+  "samples": [
           {
-            "displayName":  "Sample Scene",
-            "description":  "SampleScene pre-configured with valid, deliberately broken, and unused UnityEvent listeners for immediate scanning in EventAudit.",
-            "path":  "Samples~/SampleScene"
+            "displayName": "Sample Scene",
+            "description": "SampleScene pre-configured with valid, deliberately broken, and unused UnityEvent listeners for immediate scanning in EventAudit.",
+            "path": "Samples~/SampleScene"
           },
           {
-            "displayName":  "EventAudit",
-            "description":  "Unity Editor scanner for finding, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
-            "path":  "Samples~/EventAuditDemo"
+            "displayName": "Event Audit Demo Script",
+            "description": "Sample MonoBehaviour exposing UnityEvent fields for testing EventAudit scanning and cleanup.",
+            "path": "Samples~/EventAuditDemo"
           }
         ]
 }
