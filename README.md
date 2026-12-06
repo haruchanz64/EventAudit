@@ -1,4 +1,4 @@
-# EventAudit
+# unity-event-auditor
 
 Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates serialized `UnityEvent` and `UnityEvent<T>` fields across loaded scenes, Prefab Stages, project prefabs, and `ScriptableObject` assets, flags broken or unused persistent listeners, removes invalid bindings with Undo support, and exports CSV or JSON reports.
 
