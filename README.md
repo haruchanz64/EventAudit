@@ -26,7 +26,7 @@ Unity Editor scanning, diagnostics, cleanup, and reporting package. It locates s
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/EventAudit.git
+https://github.com/haruchanz64/unity-event-auditor.git
 ```
 
 ### Local package
@@ -36,7 +36,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.eventaudit": "file:../Plugins/EventAudit"
+    "com.haruchanz64.eventaudit": "file:../Plugins/unity-event-auditor"
   }
 }
 ```
