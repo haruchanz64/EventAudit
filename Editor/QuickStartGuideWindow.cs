@@ -35,7 +35,6 @@ namespace EventAudit.Editor
             }
         }
 
-        [MenuItem("Tools/Event Auditor/Quick Start Guide", false, 165)]
         public static void OpenWindow()
         {
             var window = GetWindow<QuickStartGuideWindow>(true, "Event Auditor — Quick Start");
